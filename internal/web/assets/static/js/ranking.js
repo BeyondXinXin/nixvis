@@ -49,15 +49,15 @@ function updateClientTable(tableId, data, showPv = false) {
         if (showPv) {
             const itemPV = data.pv || [];
             const itemPvPercent = data.pv_percent[index] || 0;
-            const percentage = itemUvPercent[index] || 0;
+            const uvPercent = itemUvPercent[index] || 0;
             row.innerHTML = `
                 <td class="item-path" title="${itemlab}">${itemlab}</td>
                 <td class="item-count">
                     <div class="bar-container">
                         <span class="bar-label">${itemUV[index]}</span>
                         <div class="bar">
-                            <div class="bar-fill" style="width: ${itemPvPercent}%;"></div>
-                            <span class="bar-percentage">${itemPvPercent}%</span>
+                            <div class="bar-fill" style="width: ${uvPercent}%;"></div>
+                            <span class="bar-percentage">${uvPercent}%</span>
                         </div>
                     </div>
                 </td>
@@ -65,8 +65,8 @@ function updateClientTable(tableId, data, showPv = false) {
                     <div class="bar-container">
                         <span class="bar-label">${itemPV[index]}</span>
                         <div class="bar">
-                            <div class="bar-fill" style="width: ${percentage}%;"></div>
-                            <span class="bar-percentage">${percentage}%</span>
+                            <div class="bar-fill" style="width: ${itemPvPercent}%;"></div>
+                            <span class="bar-percentage">${itemPvPercent}%</span>
                         </div>
                     </div>
                 </td>`;
